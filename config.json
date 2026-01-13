@@ -38,7 +38,7 @@
     "flight_category": 300,
     "temperature": 300,
     "visited": 300,
-    "party": 0.1
+    "party": 0.5
   },
   "legend_leds": {
     "vfr_led": "green",
