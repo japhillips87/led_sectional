@@ -5,6 +5,7 @@ import math
 import random
 from neopixel import *
 from machine import Pin
+import network
 
 config = json.load(open('config.json'))
 metars = {}
@@ -140,7 +141,19 @@ def set_map_from(mode):
         leds.write()
         map_stale = False
 
+wlan = network.WLAN(network.STA_IF)
+
 def fetch_json(url):
+    # urequests has no timeout: with WiFi down it can block the whole loop
+    # (buttons and party mode included), so never try while offline.
+    if not wlan.isconnected():
+        print("WiFi down, reconnecting")
+        wlan.active(True)
+        try:
+            wlan.connect()  # reuse the credentials boot.py already set
+        except Exception as e:
+            print("WiFi reconnect error:", e)
+        raise OSError("no WiFi")
     response = urequests.get(url)
     try:
         return response.json()
