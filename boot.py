@@ -6,8 +6,8 @@
 
 import network
 
-WIFI_NETWORK='WIFI_NETWORK_HERE'
-WIFI_PASSWORD='WIFI_PASSWORD_HERE'
+# Credentials live in wifi_secrets.py (git-ignored); see wifi_secrets.example.py
+from wifi_secrets import WIFI_NETWORK, WIFI_PASSWORD
 
 wlan = network.WLAN(network.STA_IF)
 wlan.active(True)
